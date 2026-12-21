@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculate Percentage Standard Deviation</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:680px;margin:40px auto;padding:0 20px;line-height:1.6;color:#222}
+label{display:block;margin-top:16px;font-weight:bold}
+input{width:100%;padding:10px;margin-top:6px;box-sizing:border-box}
+button{margin-top:20px;padding:12px 24px;background:#2563eb;color:#fff;border:0;border-radius:6px;cursor:pointer;font-size:16px}
+#result{margin-top:24px;font-size:20px;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>Calculate Percentage Standard Deviation</h1>
+<p>Express the spread of your measurements as a percentage of their mean, also known as relative standard deviation or RSD. For more detail and worked examples, try this <a href="https://percentagedecreasecalculator.com/percentage-standard-deviation-calculator/">percentage standard deviation calculator</a> online.</p>
+<p>Formula: RSD = (standard deviation / mean) x 100. For example, a standard deviation of 2 with a mean of 50 gives 4%.</p>
+<label for="sd">Standard deviation</label>
+<input type="number" id="sd" step="any" placeholder="e.g. 2">
+<label for="mean">Mean</label>
+<input type="number" id="mean" step="any" placeholder="e.g. 50">
+<button type="button" onclick="calculate()">Calculate</button>
+<div id="result" aria-live="polite"></div>
+<script>
+function calculate(){
+  var sd=parseFloat(document.getElementById('sd').value);
+  var mean=parseFloat(document.getElementById('mean').value);
+  var out=document.getElementById('result');
+  if(isNaN(sd)||isNaN(mean)||mean===0){out.textContent='Please enter a standard deviation and a mean that is not zero.';return;}
+  var rsd=(sd/Math.abs(mean))*100;
+  out.textContent='Percentage standard deviation (RSD) = '+rsd.toFixed(2)+'%';
+}
+</script>
+</body>
+</html>
